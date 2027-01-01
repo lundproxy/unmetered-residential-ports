@@ -1,0 +1,23 @@
+{
+  "name": "lundproxy-unmetered-residential-ports",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Schedule jobs between IP rotations. See what fits on each port and how much time to leave before the next change.",
+  "homepage": "https://lundproxy.github.io/unmetered-residential-ports/",
+  "repository": "github:lundproxy/unmetered-residential-ports",
+  "engines": {
+    "node": ">=24.2.0"
+  },
+  "scripts": {
+    "example": "node examples/capacity.mjs",
+    "build": "node scripts/build.mjs",
+    "build:check": "node scripts/build.mjs --check",
+    "preview": "node scripts/preview.js",
+    "pretest": "node scripts/preview.js",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "marked": "18.4.2",
+    "playwright": "1.66.1"
+  }
+}

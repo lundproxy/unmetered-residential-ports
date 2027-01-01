@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Schedule jobs between IP rotations. See what fits on each port and how much time to leave before the next change.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <link rel="canonical" href="https://lundproxy.github.io/unmetered-residential-ports/">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Unmetered residential ports · Capacity lab | LundProxy</title>
+  <script defer src="./traces.js"></script>
+  <script defer src="./explorer.js"></script>
+</head>
+<body>
+  <main class="frame">
+    <nav aria-label="Project">
+      <a href="https://github.com/lundproxy/unmetered-residential-ports#readme" id="guide-tab"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 4Q6 2 1.5 3v11q4-1 7.5 1 3.5-2 7.5-1V3Q12 2 9 4v11"/></svg>README</a>
+      <a href="#explorer" id="tools-tab" aria-current="page"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m6 4-5 5 5 5m6-10 5 5-5 5M10.5 2l-3 14"/></svg>Capacity lab</a>
+      <a class="cli" href="https://github.com/lundproxy/cli"><span>LundProxy </span>CLI<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 14 14 4M5 4h9v9"/></svg></a>
+    </nav>
+    <section class="demo" id="explorer" aria-labelledby="heading">
+      <header class="headline">
+        <h1 id="heading">Unmetered residential ports</h1>
+        <p>Schedule jobs between IP rotations. See what fits on each port and how much time to leave before the next change.</p>
+      </header>
+      <div class="controls">
+        <label>Assigned ports<input type="number" step="1" id="ports" min="1" max="200" value="3"></label>
+        <label>Jobs to finish<input type="number" step="1" id="jobs" min="1" max="50000" value="16"></label>
+        <label>Deadline (min)<input type="number" step="1" id="horizon" min="1" max="240" value="30"></label>
+        <label>Cycle (min)<input type="number" step="1" id="cycle" min="3" max="30" value="10"></label>
+        <label>Job time (min)<input type="number" step="1" id="duration" min="1" max="60" value="4"></label>
+        <label>Buffer (min)<input type="number" step="1" id="reserve" min="0" max="29" value="1"></label>
+        <label>Elapsed (min)<input type="number" step="1" id="elapsed" min="0" max="29" value="6"></label>
+      </div>
+      <div class="presets"><button id="now">Fresh start</button><button id="reset">Mid-cycle</button><button id="long">Long job</button></div>
+      <div role="alert" id="error" hidden></div>
+      <section class="trace" aria-label="Rotation schedule">
+        <div class="bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>Rotation windows</span>
+          <span class="offline">Offline model</span>
+        </div>
+        <div id="plan"></div>
+        <div id="visual"></div>
+        <div class="totals">
+          <span id="summary" role="status"></span>
+          <button type="button" class="icon" id="export"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>Save JSON</button>
+        </div>
+      </section>
+      <div class="explanation">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6v.3"/></svg>
+        <p id="reason"></p>
+      </div>
+      <div class="section-top">
+        <h2>Run it in Node.js</h2>
+        <div class="switch" id="code-switch" role="group" aria-label="Source excerpt">
+          <button type="button" value="first" aria-pressed="true">Windows</button>
+          <button type="button" value="second" aria-pressed="false">Capacity</button>
+        </div>
+      </div>
+      <div class="editor">
+        <div class="bar">
+          <span class="filename">capacity.mjs</span>
+          <button type="button" class="icon" id="copy">Copy script</button>
+          <button type="button" class="icon" id="download">Save .mjs</button>
+        </div>
+        <pre tabindex="0" aria-label="Selected Node.js excerpt"><code id="source"></code></pre>
+      </div>
+      <p class="caption">Showing an excerpt. Copy or save the full script with your settings, then run this command with Node.js 24. No installation or proxy account is needed.</p>
+      <pre class="command" id="command" tabindex="0"></pre>
+      <div id="fallback" hidden><label>Copy the text below<textarea id="selected" readonly rows="6"></textarea></label></div>
+      <details id="gateway">
+        <summary>Map the assigned port range</summary>
+        <p>Use the exact host or IP and first port returned for your plan. This example calculates the last port for the assigned count above. It does not allocate ports.</p>
+        <div class="gateway-controls"><label>First port (example)<input type="number" min="1" max="65535" step="1" value="12001" id="first"></label></div>
+        <code id="host"></code>
+      </details>
+      <footer><a href="https://github.com/lundproxy/unmetered-residential-ports#get-started">Read the tutorial →</a><a href="https://www.lundproxy.com/developers/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=unmetered_residential_ports&amp;utm_content=lab">LundProxy docs ↗</a></footer>
+    </section>
+  </main>
+  <noscript>Enable JavaScript to use the interactive lab.</noscript>
+</body>
+</html>
