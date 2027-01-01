@@ -34,7 +34,12 @@ async function visit(file) {
   await page.goto(pathToFileURL(resolve(file)).href);
   assert.deepEqual(failures, []);
 }
+// Space test clicks so fast CI runners don't hit Chromium's download burst limit.
+let nextDownload = 0;
 async function download(id, name) {
+  const delay = nextDownload - performance.now();
+  if (delay > 0) await new Promise(resolve => setTimeout(resolve, delay));
+  nextDownload = performance.now() + 180;
   const [file] = await Promise.all([page.waitForEvent('download'), page.click('#' + id)]);
   assert.equal(file.suggestedFilename(), name);
   return read(await file.path());
